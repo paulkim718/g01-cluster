@@ -144,13 +144,21 @@ var SHIPPED = {
  * area (138x61 mm of glass), which the render's texture covers pixel for
  * pixel. Every geometry this tool writes has this physical size, which tells
  * it from a build's stock geometry. */
-var RES_DEFAULT = { w: 1088, h: 480, mmw: 138, mmh: 61 };
+/* This fork (g01-cluster): the map is drawn 1088x600 on the panel
+ * (waze-on-cluster.conf map_rect 416,0,1088,600), so the phone is told the
+ * same shape at the texture's 480 rows, 872x480, and the KOMBI scales it
+ * evenly (1.25x) instead of stretching a 1088x480 picture. The physical size
+ * stays 138x61 mm: it is what tells this tool's geometry from a stock one. */
+var RES_DEFAULT = { w: 872, h: 480, mmw: 138, mmh: 61 };
 /* The default safe area in the 1088x480 frame (PATCH.md "Safe area"): x
  * from BMW's own IC_MID safe area (which lies inside the map area), y from
  * below the native model badge. Other --res sizes scale it. The
  * safe area 0.10.6 wrote (476x306 at 306,72) reads as patched, and the patch
  * rewrites it. */
-var SAFE_DEFAULT = { x: 286, y: 72, w: 504, h: 368 };
+/* This fork: the same place on the cluster as upstream's 504x368 at 286,72
+ * of the 1088x480 slot at 416,120 (panel 702,192 to 1206,560), in the
+ * 872x480 frame drawn at 416,0 1088x600. */
+var SAFE_DEFAULT = { x: 229, y: 154, w: 404, h: 294 };
 var EDITS = ['variant', 'sink', 'selfstart', 'res'];
 var URL_EDITS = ['mapurl', 'showui'];
 

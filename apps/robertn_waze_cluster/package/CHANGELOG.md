@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+CarPlay's Patch button advertises the map's new 872x480 shape for the larger cluster map (1088x600, up to the cluster's top edge), with the guidance safe area kept at the same place on the cluster; earlier 1088x480 patches are prompted to patch again.
+
 ## 0.6.20
 
 The app opens faster and uses less background CPU and memory by preparing the Logs QR code only when Logs is opened and backing off driver-profile checks when no user is signed in.
