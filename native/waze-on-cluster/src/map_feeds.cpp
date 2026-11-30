@@ -11,7 +11,8 @@ namespace woc {
 MapFeeds::MapFeeds(const FeedConfig &base, bool cluster, bool hud, unsigned hud_fps)
     : base_(base), hud_fps_(hud_fps), cluster_on_(cluster), hud_on_(hud)
 {
-    base_.target = "map";
+    if (base_.target != "panel")   /* the cluster's: its map slot, or the whole panel */
+        base_.target = "map";
     if (base_.hud_width_pct > kHudMaxPct)
         base_.hud_width_pct = kHudMaxPct;
     follow();

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The cluster map can be drawn on the whole cluster (`cluster_target = panel`) and made larger than the 1088x480 map slot with `map_rect`; this fork draws it 1088x600, from the cluster's top edge down to the map area's bottom, over the badge.
+
 ## 0.14.25
 
 When the car's clock is behind the time the deploy tool last wrote the head unit's restart list (the clock was set back, or reset by a battery disconnect), CarPlay starts again after a crash, and Android Auto after it ends, instead of staying off until the next start.

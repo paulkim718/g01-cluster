@@ -7,7 +7,8 @@
  * unless guide_hold = 0, a hold (slots.h) that follows the map while the
  * box is mapped in its slot, appended to the targets: one in 0x105 or
  * 0x103, whichever the slot table reports the box in (guide_slots = auto),
- * or one per slot of guide_slots. */
+ * or one per slot of guide_slots. guide_follows names the target the hold
+ * follows instead of the map (panel, for a map drawn on the whole panel). */
 #ifndef CRS_HOLDS_H
 #define CRS_HOLDS_H
 
@@ -22,6 +23,10 @@ namespace crs {
 /* The settings as written. */
 struct HoldSettings {
     std::string hold, slots, scene_id, content_class, take_over;   /* guide_hold, guide_slots, ... */
+    /* guide_follows: the target whose showing the holds follow (the map's
+     * target: map, or panel for a map drawn on the whole cluster). Empty:
+     * map. */
+    std::string follows;
 };
 
 /* Appends a hold per slot of slots unless hold is 0; hold other than 0 or 1

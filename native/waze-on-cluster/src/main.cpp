@@ -253,6 +253,11 @@ int serve(Config cfg)
 
     FeedConfig fc;
     fc.socket = cfg.str("render_socket");
+    const std::string cluster_target = cfg.str("cluster_target");
+    if (cluster_target == "map" || cluster_target == "panel")
+        fc.target = cluster_target;
+    else
+        log_warn("cluster_target = %s is ignored: map or panel; map instead", cluster_target.c_str());
     if (const char *why = parse_map_rect(cfg.str("map_rect"), &fc.rect))
         log_warn("map_rect = %s is ignored: %s; the map area instead", cfg.str("map_rect").c_str(), why);
     fc.hud_width_pct = (unsigned)cfg.num("hud_width_pct");
@@ -552,6 +557,7 @@ void define_keys(Config *cfg)
     cfg->define("tex_size", "1088x480");
     cfg->define("src_crop", "");
     cfg->define("map_rect", "");
+    cfg->define("cluster_target", "map");
     cfg->define("dirty_threshold", "8");
     cfg->define("dirty_settle_ms", "1000");
     cfg->define("stall_ms", "6000");

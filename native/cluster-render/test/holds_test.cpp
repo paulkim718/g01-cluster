@@ -50,7 +50,7 @@ static std::string shipped(const std::string &key)
  * the shipped defaults (key=value). */
 static bool load(const std::vector<std::string> &pairs, std::vector<TargetSpec> *t, std::string *err)
 {
-    HoldSettings h{shipped("guide_hold"), "0x105", "0x010004f1", "0", "0x01000310"};
+    HoldSettings h{shipped("guide_hold"), "0x105", "0x010004f1", "0", "0x01000310", ""};
     for (const std::string &p : pairs) {
         const std::string k = p.substr(0, p.find('=')), v = p.substr(p.find('=') + 1);
         (k == "guide_hold"       ? h.hold
@@ -149,15 +149,20 @@ int main()
         map.name = "map";
         map.slot = std::strtoull(shipped("map_slot").c_str(), nullptr, 0);
         map.scene_id = std::strtoull(shipped("map_scene_id").c_str(), nullptr, 0);
-        std::vector<TargetSpec> s = {map};
+        TargetSpec pan;
+        pan.name = "panel";
+        pan.slot = std::strtoull(shipped("panel_slot").c_str(), nullptr, 0);
+        pan.scene_id = std::strtoull(shipped("panel_scene_id").c_str(), nullptr, 0);
+        std::vector<TargetSpec> s = {map, pan};
         ok("shipped, with the shipped scene_ids_allowed and guide_ settings: a hold from the slot table with "
-           "0x10004f1",
+           "0x10004f1, following guide_follows",
            std::find(allowed.begin(), allowed.end(), 0x010004f1) != allowed.end() &&
                load_holds(HoldSettings{shipped("guide_hold"), shipped("guide_slots"), shipped("guide_scene_id"),
-                                       shipped("guide_content_class"), shipped("guide_take_over")},
+                                       shipped("guide_content_class"), shipped("guide_take_over"),
+                                       shipped("guide_follows")},
                           allowed, &s, &err) &&
-               s.size() == 2 && s[1].table_slots == std::vector<uint64_t>{0x105, 0x103} && s[1].slot == 0 &&
-               s[1].scene_id == 0x010004f1 &&
+               s.size() == 3 && s[2].table_slots == std::vector<uint64_t>{0x105, 0x103} && s[2].slot == 0 &&
+               s[2].scene_id == 0x010004f1 && s[2].follows == shipped("guide_follows") &&
                err.empty());
     }
     ok("off with 0: no hold", load({"guide_hold=0"}, &t, &err) && t.size() == 1 && err.empty());
@@ -184,7 +189,7 @@ int main()
         panel.scene_id = 0x010004f2;
         std::vector<TargetSpec> v = {map, panel};
         ok("auto with another target in 0x105: refused",
-           !load_holds(HoldSettings{"1", "auto", "0x010004f1", "0", "0x01000310"}, kAllowed, &v, &err) &&
+           !load_holds(HoldSettings{"1", "auto", "0x010004f1", "0", "0x01000310", ""}, kAllowed, &v, &err) &&
                v.size() == 2 && err == "guide_slots: slot 0x105 is target panel's");
     }
     ok("auto with slot ids: refused",
@@ -233,8 +238,26 @@ int main()
     ok("no slot: refused", refused({"guide_hold=1", "guide_slots= , "}, "guide_slots names no slot"));
     std::vector<TargetSpec> none;
     ok("no map to follow: refused",
-       !load_holds(HoldSettings{"1", "0x105", "0x010004f1", "0", "0x01000310"}, kAllowed, &none, &err) &&
+       !load_holds(HoldSettings{"1", "0x105", "0x010004f1", "0", "0x01000310", ""}, kAllowed, &none, &err) &&
                                        err.find("no map target") != std::string::npos);
+    {
+        /* guide_follows: the hold follows the panel when the map is drawn there */
+        TargetSpec map, panel;
+        map.name = "map";
+        map.slot = 0x100;
+        map.scene_id = 0x010004f0;
+        panel.name = "panel";
+        panel.slot = 0x203;
+        panel.scene_id = 0x010004f2;
+        std::vector<TargetSpec> v = {map, panel};
+        ok("guide_follows = panel: the hold follows the panel",
+           load_holds(HoldSettings{"1", "0x105", "0x010004f1", "0", "0x01000310", "panel"}, kAllowed, &v, &err) &&
+               v.size() == 3 && v[2].follows == "panel" && err.empty());
+        std::vector<TargetSpec> m = {map};
+        ok("guide_follows naming no target: no hold, with why",
+           !load_holds(HoldSettings{"1", "0x105", "0x010004f1", "0", "0x01000310", "panel"}, kAllowed, &m, &err) &&
+               m.size() == 1 && err.find("no panel target") != std::string::npos);
+    }
     std::printf(failures ? "%d FAILED\n" : "all ok\n", failures);
     return failures ? 1 : 0;
 }

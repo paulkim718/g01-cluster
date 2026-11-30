@@ -66,8 +66,9 @@ bool load_holds(const HoldSettings &cfg, const std::vector<uint64_t> &allowed, s
         return true;
     if (cfg.hold != "1")
         *warn = "guide_hold must be 0 or 1, not \"" + cfg.hold + "\": taken as 1";
-    if (std::none_of(targets->begin(), targets->end(), [](const TargetSpec &t) { return t.name == "map"; }))
-        return refuse(warn, "guide_hold: there is no map target to follow");
+    const std::string lead = cfg.follows.empty() ? "map" : cfg.follows;
+    if (std::none_of(targets->begin(), targets->end(), [&lead](const TargetSpec &t) { return t.name == lead; }))
+        return refuse(warn, "guide_hold: there is no " + lead + " target to follow (guide_follows)");
     uint64_t scene = 0, klass = 0;
     if (!number(cfg.scene_id, false, &scene) || !number(cfg.content_class, false, &klass) || klass > 0xffffffffu)
         return refuse(warn, "guide_scene_id and guide_content_class must be numbers, not \"" + cfg.scene_id +
@@ -100,7 +101,7 @@ bool load_holds(const HoldSettings &cfg, const std::vector<uint64_t> &allowed, s
         t.width = t.height = 16;
         t.linger_ms = 0;
         t.take_over_stock = true;
-        t.follows = "map";
+        t.follows = lead;
         t.take_over_contents = takes;
         for (const std::vector<TargetSpec> *v : {targets, &holds})
             for (const TargetSpec &o : *v) {

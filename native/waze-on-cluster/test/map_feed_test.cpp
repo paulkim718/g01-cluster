@@ -166,7 +166,8 @@ struct Rig {
     /* w: watched (above); hold: with the guide hold of the turn box's slot
      * following the map, as cluster-render.conf ships it; guide_hold: the
      * feed's setting; hud: the HUD target too. */
-    explicit Rig(bool w = false, unsigned stall_ms = 6000, bool hold = false, bool guide_hold = true, bool hud = false)
+    explicit Rig(bool w = false, unsigned stall_ms = 6000, bool hold = false, bool guide_hold = true, bool hud = false,
+                 const char *follows = "map")
         : watched(w)
     {
         crs::TargetSpec m, p, g, u;
@@ -174,7 +175,7 @@ struct Rig {
         m.take_over_stock = true;   /* as cluster-render.conf ships it */
         p.name = "panel"; p.slot = 0x203; p.scene_id = 0x010004f8; p.width = 1920; p.height = 720; p.linger_ms = 3000;
         g.name = "guide_0x105"; g.slot = 0x105; g.scene_id = kGuide; g.width = g.height = 16; g.linger_ms = 0;
-        g.take_over_stock = true; g.follows = "map"; g.take_over_contents = {kBox};
+        g.take_over_stock = true; g.follows = follows; g.take_over_contents = {kBox};
         u.name = "hud"; u.slot = 0x323; u.scene_id = 0x01000400; u.width = 800; u.height = 480; u.linger_ms = 3000;
         u.yield_slots = {0x322};   /* as cluster-render.conf ships it */
         u.yield_ms = 1500;
@@ -301,6 +302,31 @@ static std::vector<uint8_t> atlas(int seed)
     for (size_t i = 0; i < f.size(); i++)
         f[i] = (uint8_t)(i < 1088 * 480 ? (i / 5 + seed * 17) & 0xff : 128);
     return f;
+}
+
+/* cluster_target = panel (this fork): the cluster map drawn on the whole
+ * panel at map_rect, from the top edge down to the map area's bottom, and
+ * BMW's turn box held while it shows, the hold following the panel
+ * (cluster-render's guide_follows = panel). */
+static void panel_target()
+{
+    const std::vector<uint8_t> f = atlas(9);
+    Rig h(false, 6000, true, true, false, "panel");
+    FeedConfig fc;
+    fc.socket = h.path;
+    fc.video.level_bits = 0;
+    fc.target = "panel";
+    fc.rect = MapRect{416, 0, 1088, 600};
+    h.feed.reset(new MapFeed(fc));
+    h.feed->set_stream(true, false, Picture::Shown);
+    h.port.stock_map(0x105, kBox);
+    h.pump(1500, &f);
+    const crs::Layer *l = h.map_layer();
+    ok("panel: the map on the panel target at 416,0 1088x600, showing",
+       l && l->target() == 1 && l->params.rect.x == 416 && l->params.rect.y == 0 && l->params.rect.w == 1088 &&
+           l->params.rect.h == 600 && h.st().state == "showing" && h.st().target == "panel");
+    ok("panel: BMW's turn box held while the map shows on the panel",
+       h.st().guide_hold && h.in_box_slot(kGuide) == 1 && h.in_box_slot(kBox) == 3);
 }
 
 /* The app's switch for BMW's turn box: on by default, the hold following
@@ -1486,6 +1512,7 @@ int main()
     renderer_changed();
     renderer_fresh_changed();
     unseen_map();
+    panel_target();
     Rig r;
     r.pump(100);
     const crs::Layer *l = r.map_layer();
