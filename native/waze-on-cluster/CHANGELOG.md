@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-CarPlay is told the map is 872x480, the larger cluster map's shape, so the map is scaled evenly onto the cluster instead of stretched; `tex_size` is 872x480 to match.
+CarPlay is told the map is 1088x600, the larger cluster map's size, so the phone draws it at full resolution and it is shown pixel for pixel; `tex_size` is 1088x600 to match, and textures up to the whole panel (1920x720) are accepted.
 
 The cluster map can be drawn on the whole cluster (`cluster_target = panel`) and made larger than the 1088x480 map slot with `map_rect`; this fork draws it 1088x600, from the cluster's top edge down to the map area's bottom, over the badge.
 

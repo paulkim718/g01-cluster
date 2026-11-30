@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-CarPlay's Patch button advertises the map's new 872x480 shape for the larger cluster map (1088x600, up to the cluster's top edge), with the guidance safe area kept at the same place on the cluster; earlier 1088x480 patches are prompted to patch again.
+CarPlay's Patch button advertises the larger cluster map's full 1088x600 size (up to the cluster's top edge), with the guidance safe area kept at the same place on the cluster; earlier 1088x480 patches are prompted to patch again.
 
 ## 0.6.20
 

@@ -327,6 +327,25 @@ static void panel_target()
            l->params.rect.h == 600 && h.st().state == "showing" && h.st().target == "panel");
     ok("panel: BMW's turn box held while the map shows on the panel",
        h.st().guide_hold && h.in_box_slot(kGuide) == 1 && h.in_box_slot(kBox) == 3);
+
+    /* tex_size 1088x600 (this fork): the phone's 1088x600 picture drawn 1:1 */
+    std::vector<uint8_t> big(1088 * 900);
+    for (size_t i = 0; i < big.size(); i++)
+        big[i] = (uint8_t)(i < 1088 * 600 ? (i / 3) & 0xff : 128);
+    Rig b(false, 6000, true, true, false, "panel");
+    FeedConfig bc;
+    bc.socket = b.path;
+    bc.video.level_bits = 0;
+    bc.video.w = 1088;
+    bc.video.h = 600;
+    bc.target = "panel";
+    bc.rect = MapRect{416, 0, 1088, 600};
+    b.feed.reset(new MapFeed(bc));
+    b.feed->set_stream(true, false, Picture::Shown);
+    b.pump(1500, &big);
+    const crs::Layer *bl = b.map_layer();
+    ok("panel, 1088x600 frames: shown at 416,0 1088x600, frames received",
+       bl && bl->params.rect.w == 1088 && bl->params.rect.h == 600 && b.st().state == "showing" && b.received() > 0);
 }
 
 /* The app's switch for BMW's turn box: on by default, the hold following

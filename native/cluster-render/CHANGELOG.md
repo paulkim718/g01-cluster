@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The map kit accepts map textures up to the whole panel (1920x720), for a map drawn larger than the 1088x480 map area.
+
 The turn-box hold can follow another target than the map (`guide_follows`), so BMW's turn box stays hidden when the cluster map is drawn on the panel.
 
 ## 0.8.19
