@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-`guide_follows` names the target the turn-box hold follows (map by default), for a map drawn on the panel. The map kit accepts textures up to the whole panel (1920x720).
+## 0.8.20
 
+`guide_follows` names the target the turn-box hold follows (map by default), for a map drawn on the panel. The map kit accepts textures up to the whole panel (1920x720).
 
 ## 0.8.19
 

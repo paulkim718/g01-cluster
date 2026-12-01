@@ -2,10 +2,11 @@
 
 ## Unreleased
 
+## 0.14.26
+
 CarPlay's guidance safe area starts at the top of the visible map (y 10 instead of 72), so the turn banner shows higher on the cluster.
 
 New, off by default: `cluster_target = panel` draws the cluster map on the whole cluster, where `map_rect` can make it larger than the map slot (it covers the gauges there), and `tex_size` accepts up to 1920x720.
-
 
 ## 0.14.25
 

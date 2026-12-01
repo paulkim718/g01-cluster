@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-CarPlay's Patch button raises the guidance safe area to the top of the cluster map (504x430 at 286,10), so CarPlay's turn banner shows about 60 px higher; earlier patches are prompted to patch again.
+## 0.6.21
 
+CarPlay's Patch button raises the guidance safe area to the top of the cluster map (504x430 at 286,10), so CarPlay's turn banner shows about 60 px higher; earlier patches are prompted to patch again.
 
 ## 0.6.20
 
