@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-TEST: the map slot's scene is 1088x720 (`map_size`), to see whether the cluster shows a map taller than its 1088x480 map area under the gauges.
+## 0.8.21
 
+TEST: the map slot's scene is 1088x720 (`map_size`), to see whether the cluster shows a map taller than its 1088x480 map area under the gauges.
 
 ## 0.8.20
 
