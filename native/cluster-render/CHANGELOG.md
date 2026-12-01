@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+TEST: the map slot's scene is 1088x720 (`map_size`), to see whether the cluster shows a map taller than its 1088x480 map area under the gauges.
+
+
 ## 0.8.20
 
 `guide_follows` names the target the turn-box hold follows (map by default), for a map drawn on the panel. The map kit accepts textures up to the whole panel (1920x720).

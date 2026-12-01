@@ -146,17 +146,19 @@ var SHIPPED = {
  * it from a build's stock geometry. */
 /* Every geometry this tool writes has this physical size, which tells it
  * from a build's stock geometry. */
-var RES_DEFAULT = { w: 1088, h: 480, mmw: 138, mmh: 61 };
+/* g01-cluster TEST: 1088x720, for a map slot scene of the panel's full
+ * height (cluster-render map_size). */
+var RES_DEFAULT = { w: 1088, h: 720, mmw: 138, mmh: 61 };
 /* The default safe area in the 1088x480 frame (PATCH.md "Safe area"): x
  * from BMW's own IC_MID safe area (which lies inside the map area), y from
  * below the native model badge. Other --res sizes scale it. The
  * safe area 0.10.6 wrote (476x306 at 306,72) reads as patched, and the patch
  * rewrites it. */
-/* This fork (g01-cluster): upstream's width (504 at 286) and bottom (440),
- * its top raised from 72 to 10, the top of the map the gauges leave visible,
- * so CarPlay's guidance banner, which the phone puts at the safe area's top,
- * shows higher on the cluster. */
-var SAFE_DEFAULT = { x: 286, y: 10, w: 504, h: 430 };
+/* This fork (g01-cluster): upstream's width (504 at 286); in the TEST
+ * 1088x720 frame, 504x430 at 286,130: the raised safe area (top 10, bottom
+ * 440 of the 1088x480 map area) at the same place on screen if the KOMBI
+ * shows the taller scene centred on its map area. */
+var SAFE_DEFAULT = { x: 286, y: 130, w: 504, h: 430 };
 var EDITS = ['variant', 'sink', 'selfstart', 'res'];
 var URL_EDITS = ['mapurl', 'showui'];
 

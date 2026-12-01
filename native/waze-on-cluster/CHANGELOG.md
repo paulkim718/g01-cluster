@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+TEST: CarPlay is told the map is 1088x720 and the map fills the 1088x720 map slot scene (`tex_size`, `map_rect`); the safe area is 504x430 at 286,130.
+
+
 ## 0.14.26
 
 CarPlay's guidance safe area starts at the top of the visible map (y 10 instead of 72), so the turn banner shows higher on the cluster.
