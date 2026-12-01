@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.14.29
+
 The control takes `{"cmd":"start","target":"panel"}` and `"map"`, as Cluster Themes sends them: the cluster map moves onto the whole cluster under the theme's layers, or back to the map slot, from its newest picture, until the service restarts.
 
 ## 0.14.28
