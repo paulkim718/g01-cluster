@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-CarPlay is told the map is 1088x600, the larger cluster map's size, so the phone draws it at full resolution and it is shown pixel for pixel; `tex_size` is 1088x600 to match, and textures up to the whole panel (1920x720) are accepted.
+CarPlay's guidance safe area starts at the top of the visible map (y 10 instead of 72), so the turn banner shows higher on the cluster.
 
-The cluster map can be drawn on the whole cluster (`cluster_target = panel`) and made larger than the 1088x480 map slot with `map_rect`; this fork draws it 1088x600, from the cluster's top edge down to the map area's bottom, over the badge.
+New, off by default: `cluster_target = panel` draws the cluster map on the whole cluster, where `map_rect` can make it larger than the map slot (it covers the gauges there), and `tex_size` accepts up to 1920x720.
+
 
 ## 0.14.25
 
