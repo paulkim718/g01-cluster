@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+CarPlay's Patch button advertises the 1088x480 map again, with the raised safe area; the 1088x720 test patch is prompted to patch again.
+
+
 ## 0.6.22
 
 TEST: CarPlay's Patch button advertises a 1088x720 map, for a map slot of the cluster's full height; earlier patches are prompted to patch again.

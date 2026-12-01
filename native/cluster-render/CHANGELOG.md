@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+The map slot's scene is 1088x480 again: the cluster scaled the 1088x720 test scene into its 1088x480 map area, stretching the map.
+
+
 ## 0.8.21
 
 TEST: the map slot's scene is 1088x720 (`map_size`), to see whether the cluster shows a map taller than its 1088x480 map area under the gauges.
