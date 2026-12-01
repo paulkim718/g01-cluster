@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-CarPlay's Patch button advertises the 1088x480 map again, with the raised safe area; the 1088x720 test patch is prompted to patch again.
+## 0.6.23
 
+CarPlay's Patch button advertises the 1088x480 map again, with the raised safe area; the 1088x720 test patch is prompted to patch again.
 
 ## 0.6.22
 

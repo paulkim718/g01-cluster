@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-Back to the 1088x480 map (`tex_size`, `map_rect` empty) and CarPlay's raised safe area, 504x430 at 286,10, after the 1088x720 test showed a stretched map.
+## 0.14.28
 
+Back to the 1088x480 map (`tex_size`, `map_rect` empty) and CarPlay's raised safe area, 504x430 at 286,10, after the 1088x720 test showed a stretched map.
 
 ## 0.14.27
 
