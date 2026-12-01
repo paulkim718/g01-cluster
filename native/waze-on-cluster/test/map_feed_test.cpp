@@ -304,6 +304,60 @@ static std::vector<uint8_t> atlas(int seed)
     return f;
 }
 
+/* The control's {"cmd":"start","target":...}: a cluster theme moves the
+ * cluster map onto the panel, under its own layers, and back. */
+static void start_target()
+{
+    const std::vector<uint8_t> f = atlas(14);
+    Rig b(false, 6000, true);
+    b.feed.reset();
+    b.start();
+    FeedConfig fc;
+    fc.socket = b.path;
+    fc.video.level_bits = 0;
+    MapFeeds feeds(fc, true, false, 10);
+    feeds.set_stream(true, false, Picture::Shown);
+    std::vector<uint8_t> spare;
+    const auto pump = [&](int64_t ms) {
+        for (int64_t t = 0; t < ms; t += 5) {
+            b.now += 5;
+            if (t % 65 == 0 && feeds.wants_frames()) {
+                spare.assign(f.begin(), f.end());
+                spare[(size_t)(t / 65) % 1088] ^= 0x80;
+                feeds.offer(&spare, (uint64_t)b.now, b.now);
+            }
+            for (int round = 0; round < 400; round++) {
+                std::vector<pollfd> fds;
+                const size_t first = b.svc->poll_fds(&fds);
+                const int n = ::poll(fds.data(), fds.size(), 0);
+                b.port.tick(b.now);
+                b.svc->after_poll(fds, first, b.now);
+                const bool pending = feeds.cluster() && feeds.cluster()->wants_write();
+                const bool busy = scaling(feeds, b.now);
+                if (busy)
+                    usleep(1000);
+                feeds.poll(b.now);
+                if (round > 0 && n <= 0 && !pending && !busy)
+                    break;
+            }
+        }
+    };
+    pump(1500);
+    const crs::Layer *l = b.map_layer();
+    ok("start: the cluster map first on the map slot", l && l->target() == 0 && feeds.cluster_target() == "map");
+    ok("start: panel accepted", feeds.set_cluster_target("panel") && feeds.cluster_target() == "panel");
+    pump(1500);
+    l = b.map_layer();
+    ok("start panel: the map drawn on the panel, showing",
+       l && l->target() == 1 && feeds.cluster() && feeds.cluster()->status("ok").state == "showing" &&
+           feeds.cluster()->status("ok").target == "panel");
+    ok("start: hud refused, the target kept", !feeds.set_cluster_target("hud") && feeds.cluster_target() == "panel");
+    ok("start: map accepted", feeds.set_cluster_target("map"));
+    pump(1500);
+    l = b.map_layer();
+    ok("start map: the map back on the map slot", l && l->target() == 0 && feeds.cluster_target() == "map");
+}
+
 /* cluster_target = panel (this fork): the cluster map drawn on the whole
  * panel at map_rect, from the top edge down to the map area's bottom, and
  * BMW's turn box held while it shows, the hold following the panel
@@ -1532,6 +1586,7 @@ int main()
     renderer_fresh_changed();
     unseen_map();
     panel_target();
+    start_target();
     Rig r;
     r.pump(100);
     const crs::Layer *l = r.map_layer();

@@ -102,6 +102,16 @@ public:
         if (cmd == "guide" && hide != msg.end() && guide_->set(hide->second)) {
             log_info("guide: BMW's turn box %s while the map shows", guide_->hide() ? "hidden" : "shown");
             feeds_->set_guide_hold(guide_->hide());
+        } else if (cmd == "start" && msg.count("target")) {
+            /* {"cmd":"start","target":"panel"|"map"}: a cluster theme (Cluster
+             * Themes, waze.js) takes the map under its own layers on the
+             * panel, or gives it back to the map slot; until the service
+             * restarts. The cluster map is turned on with it. */
+            const std::string &t = msg.at("target");
+            if (feeds_->set_cluster_target(t))
+                feeds_->set_cluster(true);
+            else
+                log_warn("start: target must be map or panel, not %s", t.c_str());
         } else if (cmd == "cluster" && on != msg.end() && (on->second == "0" || on->second == "1")) {
             feeds_->set_cluster(on->second == "1");
         } else if (cmd == "hud" && (on != msg.end() || pct != msg.end() || hx != msg.end() || hy != msg.end() ||

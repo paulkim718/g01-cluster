@@ -53,6 +53,11 @@ public:
 
     /* The cluster and the HUD on or off, each at once. */
     void set_cluster(bool on);
+    /* Where the cluster map goes: "map" (the map slot) or "panel" (the whole
+     * cluster, under a theme that draws over it); a cluster feed already up
+     * moves there, keeping its newest picture. Anything else is refused. */
+    bool set_cluster_target(const std::string &target);
+    const std::string &cluster_target() const { return base_.target; }
     void set_hud(bool on);
     /* A feed takes frames: the cluster's, or the HUD's with its layer made
      * and not disabled. */

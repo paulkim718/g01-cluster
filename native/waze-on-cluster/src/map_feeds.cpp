@@ -67,6 +67,26 @@ void MapFeeds::set_cluster(bool on)
     follow();
 }
 
+bool MapFeeds::set_cluster_target(const std::string &target)
+{
+    if (target != "map" && target != "panel")
+        return false;
+    if (target == base_.target)
+        return true;
+    base_.target = target;
+    if (cluster_) {
+        /* the feed's connection closes and a new one draws on the new target,
+         * from the newest picture, so the map does not wait for the next frame */
+        const bool had = cluster_->latest(&copy_);
+        cluster_.reset(new MapFeed(base_));
+        cluster_->set_stream(live_, frozen_, picture_);
+        if (had)
+            cluster_->hold(&copy_, id_);
+    }
+    log_info("cluster: the map on %s", target.c_str());
+    return true;
+}
+
 void MapFeeds::set_hud(bool on)
 {
     hud_on_ = on;

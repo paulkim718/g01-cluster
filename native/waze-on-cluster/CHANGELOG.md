@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The control takes `{"cmd":"start","target":"panel"}` and `"map"`, as Cluster Themes sends them: the cluster map moves onto the whole cluster under the theme's layers, or back to the map slot, from its newest picture, until the service restarts.
+
 ## 0.14.28
 
 Back to the 1088x480 map (`tex_size`, `map_rect` empty) and CarPlay's raised safe area, 504x430 at 286,10, after the 1088x720 test showed a stretched map.
